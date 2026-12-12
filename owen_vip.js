@@ -3,8 +3,8 @@
         ok: true,
         license_tier: "paid",
         access_level: "vip",
-        tier: "chinese",
-        channel: "chinese",
+        tier: "test",
+        channel: "test",
         expires_at: 4102444800,
         token: "owen-vip-session-token",
         rk: "/wKTCD1UxSGmK6KIjQx5qUIxeLsoR1UvGO4DEU3HnFY="
