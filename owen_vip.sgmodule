@@ -1,9 +1,10 @@
 #!name=OWEN VIP License Spoof
-#!desc=Dual http-request + http-response bypass for owen-license-gateway (test channel, 2100-01-01)
+#!desc=Offline VIP license + local dumped manifest/21 modules redirect (test channel, 2100-01-01)
 
 [MITM]
-hostname = %APPEND% owen-license-gateway.owenindahouse-dev.workers.dev
+hostname = %APPEND% owen-license-gateway.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-license-req = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=9
-owen-license-resp = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=9
+owen-license-req = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=10
+owen-license-resp = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=10
+owen-modules-req = type=http-request,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/v1\/source-modules\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=10
