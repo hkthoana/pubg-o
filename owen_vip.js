@@ -14,14 +14,31 @@
         download_expires_at: now + 900,
         rk: "/wKTCD1UxSGmK6KIjQx5qUIxeLsoR1UvGO4DEU3HnFY="
     };
-    $done({
-        response: {
+    var bodyStr = JSON.stringify(payload);
+    var headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+    };
+
+    if (typeof $response !== "undefined") {
+        $done({
             status: 200,
-            headers: {
-                "Content-Type": "application/json; charset=utf-8",
-                "Cache-Control": "no-store"
-            },
-            body: JSON.stringify(payload)
-        }
-    });
+            headers: headers,
+            body: bodyStr
+        });
+        return;
+    }
+
+    if (typeof $request !== "undefined") {
+        $done({
+            response: {
+                status: 200,
+                headers: headers,
+                body: bodyStr
+            }
+        });
+        return;
+    }
+
+    $done({});
 })();
