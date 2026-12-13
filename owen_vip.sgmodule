@@ -1,8 +1,8 @@
 #!name=OWEN VIP License Spoof
-#!desc=http-response spoof for /v1/license/activate and /v1/license/validate with rk/token fallback
+#!desc=Full schema offline mock for /v1/license/activate and /v1/license/validate (test channel, 2100-01-01)
 
 [Script]
-owen-license-spoof = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/(activate|validate),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=7
+owen-license-spoof = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/(activate|validate),script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_vip.js?v=8
 
 [MITM]
 hostname = %APPEND% owen-license-gateway.owenindahouse-dev.workers.dev

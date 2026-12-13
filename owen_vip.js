@@ -1,30 +1,27 @@
 (function () {
-    var data = {};
-    try {
-        var body = $response && $response.body ? $response.body : "";
-        if (body) {
-            data = JSON.parse(body);
-        }
-    } catch (e) {
-        data = {};
-    }
-    data.ok = true;
-    data.license_tier = "paid";
-    data.access_level = "vip";
-    data.tier = "test";
-    data.channel = "test";
-    data.expires_at = 4102444800;
-    if (!data.token) {
-        data.token = "owen-vip-session-token";
-    }
-    if (!data.rk) {
-        data.rk = "/wKTCD1UxSGmK6KIjQx5qUIxeLsoR1UvGO4DEU3HnFY=";
-    }
+    var now = Math.floor(Date.now() / 1000);
+    var payload = {
+        ok: true,
+        token: "dl1_5vDkWrRjl5cn_OAb9ewfWoC4c9CdXEGFfJuYTxV8GpQ",
+        tier: "test",
+        license_tier: "paid",
+        expires_at: 4102444800,
+        access_schema: 1,
+        access_level: "vip",
+        channel: "test",
+        download_mode: "ticket-v1",
+        download_ticket: "v1.eyJ2IjoxLCJubyI6ImtleSJ9.bypass",
+        download_expires_at: now + 900,
+        rk: "/wKTCD1UxSGmK6KIjQx5qUIxeLsoR1UvGO4DEU3HnFY="
+    };
     $done({
-        status: 200,
-        headers: {
-            "Content-Type": "application/json; charset=utf-8"
-        },
-        body: JSON.stringify(data)
+        response: {
+            status: 200,
+            headers: {
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "no-store"
+            },
+            body: JSON.stringify(payload)
+        }
     });
 })();
