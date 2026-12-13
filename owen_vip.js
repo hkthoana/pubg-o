@@ -39,7 +39,7 @@
                     response: {
                         status: 302,
                         headers: {
-                            "Location": GITHUB_MODULES_BASE + "/manifest.json"
+                            "Location": GITHUB_MODULES_BASE + "/manifest.json?v=2"
                         }
                     }
                 });
