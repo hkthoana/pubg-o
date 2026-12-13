@@ -1,20 +1,21 @@
 (function () {
-    try {
-        var body = $response && $response.body ? $response.body : "";
-        if (!body) {
-            $done({});
-            return;
-        }
-        var data = JSON.parse(body);
-        data.ok = true;
-        data.license_tier = "paid";
-        data.access_level = "vip";
-        data.expires_at = 4102444800;
-        $done({
+    var payload = {
+        ok: true,
+        license_tier: "paid",
+        access_level: "vip",
+        tier: "test",
+        channel: "test",
+        expires_at: 4102444800,
+        token: "owen-vip-session-token",
+        rk: "/wKTCD1UxSGmK6KIjQx5qUIxeLsoR1UvGO4DEU3HnFY="
+    };
+    $done({
+        response: {
             status: 200,
-            body: JSON.stringify(data)
-        });
-    } catch (e) {
-        $done({});
-    }
+            headers: {
+                "Content-Type": "application/json; charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        }
+    });
 })();
