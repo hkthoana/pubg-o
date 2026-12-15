@@ -1,0 +1,73 @@
+#!name=OWEN PUBGM Antiban Max v5
+#!desc=Lua VM Deep Sweep (http_manager/ModuleManager/WebView/NetMethods/Log Cleaner) + Zero-Pinning Lobby Safe + HTTPS 200 Sinkhole + 55-Rule Firewall
+
+[MITM]
+hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tdatamaster.com, *.tdatamaster.com, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
+
+[Script]
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=5
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|[^/]+\.tdatamaster\.com|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=5
+
+[Rule]
+# === 1. ANTI-QUIC & ANTI-HTTPDNS (EP TOAN BO HTTPS QUA SHADOWROCKET, CHAN RESOLVE NGAM) ===
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+DOMAIN-KEYWORD,httpdns,REJECT
+DOMAIN,dns.qq.com,REJECT
+DOMAIN,doh.pub,REJECT
+DOMAIN-SUFFIX,dnspod.cn,REJECT
+IP-CIDR,119.29.29.29/32,REJECT,no-resolve
+IP-CIDR,223.5.5.5/32,REJECT,no-resolve
+IP-CIDR,223.6.6.6/32,REJECT,no-resolve
+
+# === 2. TENCENT ANTICHEATEXPERT (ACE) / VMP / GSDK (DOMAIN + RAW IP) ===
+DOMAIN-SUFFIX,anticheatexpert.com,REJECT
+DOMAIN-KEYWORD,anticheat,REJECT
+DOMAIN-SUFFIX,onezapp.com,REJECT
+DOMAIN-SUFFIX,proximabeta.com,REJECT
+DOMAIN-SUFFIX,ace.qq.com,REJECT
+IP-CIDR,150.109.27.51/32,REJECT,no-resolve
+IP-CIDR,119.28.229.113/32,REJECT,no-resolve
+IP-CIDR,43.132.12.170/32,REJECT,no-resolve
+
+# === 3. CLOUDCTRL, TENCENT TRACE, TELEMETRY & QOS ALL REGIONS (GIU NGUYEN LOBBY / VOICE / DOWNLOAD) ===
+DOMAIN,cloudctrl.igamecj.com,REJECT
+DOMAIN,idconfig.gloud.qq.com,REJECT
+DOMAIN-SUFFIX,tpns.tencent.com,REJECT
+DOMAIN-SUFFIX,tpns.qq.com,REJECT
+DOMAIN-SUFFIX,mtrace.qq.com,REJECT
+DOMAIN-SUFFIX,pingma.qq.com,REJECT
+DOMAIN-SUFFIX,mdt.qq.com,REJECT
+DOMAIN-SUFFIX,h.trace.qq.com,REJECT
+DOMAIN-SUFFIX,btrace.qq.com,REJECT
+DOMAIN-SUFFIX,aegis.qq.com,REJECT
+DOMAIN-SUFFIX,dp3.qq.com,REJECT
+DOMAIN-SUFFIX,urlsec.qq.com,REJECT
+DOMAIN-SUFFIX,rumt-sg.com,REJECT
+DOMAIN-SUFFIX,rumt-zh.com,REJECT
+DOMAIN,monitor.uu.qq.com,REJECT
+DOMAIN,masdk.3g.qq.com,REJECT
+DOMAIN,wup.imtt.qq.com,REJECT
+DOMAIN,snowflake.qq.com,REJECT
+DOMAIN,qos.hk.gcloudcs.com,REJECT
+DOMAIN,qos.sg.gcloudcs.com,REJECT
+DOMAIN,qos.us.gcloudcs.com,REJECT
+DOMAIN,qos.jp.gcloudcs.com,REJECT
+DOMAIN,qos.kr.gcloudcs.com,REJECT
+DOMAIN,qos.eu.gcloudcs.com,REJECT
+DOMAIN,qos.na.gcloudcs.com,REJECT
+DOMAIN,qos.sa.gcloudcs.com,REJECT
+DOMAIN,qos.me.gcloudcs.com,REJECT
+
+# === 4. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,adjust.io,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+DOMAIN-SUFFIX,appsflyersdk.com,REJECT
+DOMAIN-SUFFIX,crashlytics.com,REJECT
+DOMAIN-SUFFIX,sentry.io,REJECT
+DOMAIN-SUFFIX,doubleverify.com,REJECT
+DOMAIN,firebaselogging-pa.googleapis.com,REJECT
+DOMAIN,app-analytics-services-att.com,REJECT
+DOMAIN,app-analytics-services.com,REJECT
+DOMAIN,app-measurement.com,REJECT
+DOMAIN-KEYWORD,autofeedback.owenindahouse,REJECT
