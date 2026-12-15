@@ -1,36 +1,21 @@
-#!name=OWEN PUBGM Antiban Max v5
-#!desc=Lua VM Deep Sweep (http_manager/ModuleManager/WebView/NetMethods/Log Cleaner) + Zero-Pinning Lobby Safe + HTTPS 200 Sinkhole + 55-Rule Firewall
+#!name=OWEN PUBGM Antiban Safe v6
+#!desc=Fix man hinh den: Bo block CloudCtrl/VMP/UDP443 & bo hook Init/Start. Giu nguyen chan ACE, GSDK, CrashSight/PerfSight/DataMaster/Bugly/Beacon (200 Sinkhole), QoS, Tracking & OWEN Feedback
 
 [MITM]
 hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tdatamaster.com, *.tdatamaster.com, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=5
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|[^/]+\.tdatamaster\.com|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=5
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=6
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|[^/]+\.tdatamaster\.com|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=6
 
 [Rule]
-# === 1. ANTI-QUIC & ANTI-HTTPDNS (EP TOAN BO HTTPS QUA SHADOWROCKET, CHAN RESOLVE NGAM) ===
-AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-DOMAIN-KEYWORD,httpdns,REJECT
-DOMAIN,dns.qq.com,REJECT
-DOMAIN,doh.pub,REJECT
-DOMAIN-SUFFIX,dnspod.cn,REJECT
-IP-CIDR,119.29.29.29/32,REJECT,no-resolve
-IP-CIDR,223.5.5.5/32,REJECT,no-resolve
-IP-CIDR,223.6.6.6/32,REJECT,no-resolve
-
-# === 2. TENCENT ANTICHEATEXPERT (ACE) / VMP / GSDK (DOMAIN + RAW IP) ===
+# === 1. TENCENT ANTICHEATEXPERT (ACE) & GSDK ===
 DOMAIN-SUFFIX,anticheatexpert.com,REJECT
-DOMAIN-KEYWORD,anticheat,REJECT
-DOMAIN-SUFFIX,onezapp.com,REJECT
-DOMAIN-SUFFIX,proximabeta.com,REJECT
+DOMAIN-SUFFIX,gsdk.proximabeta.com,REJECT
 DOMAIN-SUFFIX,ace.qq.com,REJECT
-IP-CIDR,150.109.27.51/32,REJECT,no-resolve
 IP-CIDR,119.28.229.113/32,REJECT,no-resolve
-IP-CIDR,43.132.12.170/32,REJECT,no-resolve
 
-# === 3. CLOUDCTRL, TENCENT TRACE, TELEMETRY & QOS ALL REGIONS (GIU NGUYEN LOBBY / VOICE / DOWNLOAD) ===
-DOMAIN,cloudctrl.igamecj.com,REJECT
+# === 2. TENCENT TRACE, TELEMETRY & QOS (GIU NGUYEN CLOUDCTRL / VMP / LOBBY / VOICE) ===
 DOMAIN,idconfig.gloud.qq.com,REJECT
 DOMAIN-SUFFIX,tpns.tencent.com,REJECT
 DOMAIN-SUFFIX,tpns.qq.com,REJECT
@@ -58,7 +43,7 @@ DOMAIN,qos.na.gcloudcs.com,REJECT
 DOMAIN,qos.sa.gcloudcs.com,REJECT
 DOMAIN,qos.me.gcloudcs.com,REJECT
 
-# === 4. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
+# === 3. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,adjust.io,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
