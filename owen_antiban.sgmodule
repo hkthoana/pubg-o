@@ -1,12 +1,12 @@
-#!name=OWEN PUBGM Antiban Stealth v10
-#!desc=Zero Network Kick: Mo lai ACE/GSDK/VMP/DataMaster/CloudCtrl, chi chan CrashSight/PerfSight/TUX/Bugly/Beacon (200 Sinkhole), QoS, Tracking, OWEN Feedback & Log Cleaner
+#!name=OWEN PUBGM Antiban Stealth v11
+#!desc=Zero Network Kick + Post-Load OWEN RAM/Disk Trace Cleaner + CrashSight/PerfSight/TUX/Bugly/Beacon Sinkhole + QoS/Tracking Block
 
 [MITM]
 hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=10
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=10
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=11
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=11
 
 [Rule]
 # === 1. TENCENT TRACE, TELEMETRY & QOS (KHONG CHAN ACE/GSDK/VMP/DATAMASTER DE TRANG KICK MANG) ===
