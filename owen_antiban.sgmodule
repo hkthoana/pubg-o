@@ -1,21 +1,42 @@
-#!name=OWEN PUBGM Antiban Safe v6
-#!desc=Fix man hinh den: Bo block CloudCtrl/VMP/UDP443 & bo hook Init/Start. Giu nguyen chan ACE, GSDK, CrashSight/PerfSight/DataMaster/Bugly/Beacon (200 Sinkhole), QoS, Tracking & OWEN Feedback
+#!name=OWEN PUBGM Antiban Max v8
+#!desc=Full Safe Max: DataMaster:8013 + VMP + 10 IP ACE + Sinkhole CrashSight/PerfSight/CloudCtrl/TUX + Lua Path Filter/WebView/Log Cleaner
 
 [MITM]
-hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tdatamaster.com, *.tdatamaster.com, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
+hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, cloudctrl.igamecj.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=6
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|[^/]+\.tdatamaster\.com|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=6
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=8
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|cloudctrl\.igamecj\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=8
 
 [Rule]
-# === 1. TENCENT ANTICHEATEXPERT (ACE) & GSDK ===
+# === 1. CHAN LO DATAMASTER PORT 8013 (59x/TRAN TRONG LOG 003249.DB) ===
+DOMAIN-SUFFIX,tdatamaster.com,REJECT
+IP-CIDR,101.32.110.252/32,REJECT,no-resolve
+IP-CIDR,101.32.110.253/32,REJECT,no-resolve
+IP-CIDR,101.32.110.254/32,REJECT,no-resolve
+IP-CIDR,101.32.171.190/32,REJECT,no-resolve
+IP-CIDR,101.32.171.191/32,REJECT,no-resolve
+IP-CIDR,150.109.0.77/32,REJECT,no-resolve
+
+# === 2. TENCENT ANTICHEATEXPERT (ACE) + VMP (ONEZAPP) + GSDK (DOMAIN & RAW IP) ===
 DOMAIN-SUFFIX,anticheatexpert.com,REJECT
+DOMAIN-SUFFIX,onezapp.com,REJECT
 DOMAIN-SUFFIX,gsdk.proximabeta.com,REJECT
 DOMAIN-SUFFIX,ace.qq.com,REJECT
+IP-CIDR,150.109.27.51/32,REJECT,no-resolve
 IP-CIDR,119.28.229.113/32,REJECT,no-resolve
+IP-CIDR,101.32.143.64/32,REJECT,no-resolve
+IP-CIDR,101.32.143.142/32,REJECT,no-resolve
+IP-CIDR,101.32.143.171/32,REJECT,no-resolve
+IP-CIDR,101.32.143.232/32,REJECT,no-resolve
+IP-CIDR,101.32.143.247/32,REJECT,no-resolve
+IP-CIDR,129.226.1.157/32,REJECT,no-resolve
+IP-CIDR,129.226.2.37/32,REJECT,no-resolve
+IP-CIDR,129.226.2.142/32,REJECT,no-resolve
+IP-CIDR,129.226.2.231/32,REJECT,no-resolve
+IP-CIDR,129.226.3.232/32,REJECT,no-resolve
 
-# === 2. TENCENT TRACE, TELEMETRY & QOS (GIU NGUYEN CLOUDCTRL / VMP / LOBBY / VOICE) ===
+# === 3. TENCENT TRACE, TELEMETRY & QOS (GIU NGUYEN LOBBY / VOICE / DOWNLOAD) ===
 DOMAIN,idconfig.gloud.qq.com,REJECT
 DOMAIN-SUFFIX,tpns.tencent.com,REJECT
 DOMAIN-SUFFIX,tpns.qq.com,REJECT
@@ -43,7 +64,7 @@ DOMAIN,qos.na.gcloudcs.com,REJECT
 DOMAIN,qos.sa.gcloudcs.com,REJECT
 DOMAIN,qos.me.gcloudcs.com,REJECT
 
-# === 3. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
+# === 4. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,adjust.io,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
