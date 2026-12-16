@@ -1,38 +1,25 @@
-#!name=OWEN PUBGM Antiban Max v9
-#!desc=Fix kick 10p loi mang: Mo lai VMP/DataMaster/CloudCtrl + giu nguyen ACE, GSDK, CrashSight/PerfSight/TUX Sinkhole, QoS, Tracking & Lua Path Filter
+#!name=OWEN PUBGM Antiban Stealth v10
+#!desc=Zero Network Kick: Mo lai ACE/GSDK/VMP/DataMaster/CloudCtrl, chi chan CrashSight/PerfSight/TUX/Bugly/Beacon (200 Sinkhole), QoS, Tracking, OWEN Feedback & Log Cleaner
 
 [MITM]
 hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=9
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=9
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=10
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=10
 
 [Rule]
-# === 1. TENCENT ANTICHEATEXPERT (ACE) & GSDK ===
-DOMAIN-SUFFIX,anticheatexpert.com,REJECT
-DOMAIN-SUFFIX,gsdk.proximabeta.com,REJECT
-DOMAIN-SUFFIX,ace.qq.com,REJECT
-IP-CIDR,119.28.229.113/32,REJECT,no-resolve
-
-# === 2. TENCENT TRACE, TELEMETRY & QOS (GIU NGUYEN VMP / DATAMASTER / CLOUDCTRL DE KHONG KICK 10P) ===
+# === 1. TENCENT TRACE, TELEMETRY & QOS (KHONG CHAN ACE/GSDK/VMP/DATAMASTER DE TRANG KICK MANG) ===
 DOMAIN,idconfig.gloud.qq.com,REJECT
-DOMAIN-SUFFIX,tpns.tencent.com,REJECT
-DOMAIN-SUFFIX,tpns.qq.com,REJECT
 DOMAIN-SUFFIX,mtrace.qq.com,REJECT
 DOMAIN-SUFFIX,pingma.qq.com,REJECT
 DOMAIN-SUFFIX,mdt.qq.com,REJECT
 DOMAIN-SUFFIX,h.trace.qq.com,REJECT
 DOMAIN-SUFFIX,btrace.qq.com,REJECT
-DOMAIN-SUFFIX,aegis.qq.com,REJECT
-DOMAIN-SUFFIX,dp3.qq.com,REJECT
-DOMAIN-SUFFIX,urlsec.qq.com,REJECT
 DOMAIN-SUFFIX,rumt-sg.com,REJECT
 DOMAIN-SUFFIX,rumt-zh.com,REJECT
 DOMAIN,monitor.uu.qq.com,REJECT
-DOMAIN,masdk.3g.qq.com,REJECT
 DOMAIN,wup.imtt.qq.com,REJECT
-DOMAIN,snowflake.qq.com,REJECT
 DOMAIN,qos.hk.gcloudcs.com,REJECT
 DOMAIN,qos.sg.gcloudcs.com,REJECT
 DOMAIN,qos.us.gcloudcs.com,REJECT
@@ -43,7 +30,7 @@ DOMAIN,qos.na.gcloudcs.com,REJECT
 DOMAIN,qos.sa.gcloudcs.com,REJECT
 DOMAIN,qos.me.gcloudcs.com,REJECT
 
-# === 3. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
+# === 2. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,adjust.io,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
