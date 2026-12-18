@@ -1,34 +1,20 @@
-#!name=OWEN PUBGM Antiban Stealth v11
-#!desc=Zero Network Kick + Post-Load OWEN RAM/Disk Trace Cleaner + CrashSight/PerfSight/TUX/Bugly/Beacon Sinkhole + QoS/Tracking Block
+#!name=OWEN PUBGM Antiban Stealth v12
+#!desc=Fix intermittent network drops: Unblock GCloud QoS/idconfig/rumt/wup + keep CrashSight/PerfSight/TUX/Bugly/Beacon Sinkhole, Trace/Tracking Block & Loader Cleaner
 
 [MITM]
 hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=11
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=11
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=12
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=12
 
 [Rule]
-# === 1. TENCENT TRACE, TELEMETRY & QOS (KHONG CHAN ACE/GSDK/VMP/DATAMASTER DE TRANG KICK MANG) ===
-DOMAIN,idconfig.gloud.qq.com,REJECT
+# === 1. TENCENT TRACE (MO LAI QOS / IDCONFIG / RUMT / WUP DE KHONG ROT MANG TRAN) ===
 DOMAIN-SUFFIX,mtrace.qq.com,REJECT
 DOMAIN-SUFFIX,pingma.qq.com,REJECT
 DOMAIN-SUFFIX,mdt.qq.com,REJECT
 DOMAIN-SUFFIX,h.trace.qq.com,REJECT
 DOMAIN-SUFFIX,btrace.qq.com,REJECT
-DOMAIN-SUFFIX,rumt-sg.com,REJECT
-DOMAIN-SUFFIX,rumt-zh.com,REJECT
-DOMAIN,monitor.uu.qq.com,REJECT
-DOMAIN,wup.imtt.qq.com,REJECT
-DOMAIN,qos.hk.gcloudcs.com,REJECT
-DOMAIN,qos.sg.gcloudcs.com,REJECT
-DOMAIN,qos.us.gcloudcs.com,REJECT
-DOMAIN,qos.jp.gcloudcs.com,REJECT
-DOMAIN,qos.kr.gcloudcs.com,REJECT
-DOMAIN,qos.eu.gcloudcs.com,REJECT
-DOMAIN,qos.na.gcloudcs.com,REJECT
-DOMAIN,qos.sa.gcloudcs.com,REJECT
-DOMAIN,qos.me.gcloudcs.com,REJECT
 
 # === 2. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT

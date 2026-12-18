@@ -3,7 +3,7 @@
         "pcall(function()",
         " if rawget(_G,'__OwenAntibanLoaded') then return end",
         " _G.__OwenAntibanLoaded=true",
-        " local blockedDomains={'crashsight','perfsight','autofeedback','bugly.qq','beacon.qq','tux.qq','tpstelemetry','qos.','appsflyer','adjust.com','adjust.io','crashlytics','sentry.io','app-measurement','app-analytics','mtrace.qq','pingma.qq','mdt.qq','btrace.qq','doubleverify','rumt-'}",
+        " local blockedDomains={'crashsight','perfsight','autofeedback','bugly.qq','beacon.qq','tux.qq','tpstelemetry','appsflyer','adjust.com','adjust.io','crashlytics','sentry.io','app-measurement','app-analytics','mtrace.qq','pingma.qq','mdt.qq','btrace.qq','doubleverify'}",
         " local function isBlockedUrl(u)",
         "  if type(u)~='string' then return false end",
         "  local low=u:lower()",
