@@ -1,17 +1,20 @@
-#!name=OWEN All-in-One (VIP 2100 + Antiban v14)
-#!desc=1 Script + 1 Module duy nhat: VIP License 2100-01-01 + Embedded Manifest/21 Modules + Lua VM Filter + RAM/Disk Cleaner + HTTPS 200 Sinkhole + 26-Rule Trace/Tracking REJECT
+#!name=OWEN All-in-One (VIP 2100 + Antiban)
+#!desc=Fix bootstrap retry loop: Bo http-response tren POST / de bootstrap load ngay lap tuc + VIP 2100-01-01 + Embedded Manifest/21 Modules + HTTPS 200 Sinkhole + 26-Rule Trace/Tracking REJECT
 
 [MITM]
 hostname = %APPEND% owen-license-gateway.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev, ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev
 
 [Script]
-owen-license-req = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
-owen-license-resp = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
-owen-modules-req = type=http-request,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/v1\/source-modules\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
-owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
-owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+# === 1. OWEN VIP LICENSE & EMBEDDED MANIFEST/MODULES ===
+owen-license-req = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=2
+owen-license-resp = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=2
+owen-modules-req = type=http-request,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/v1\/source-modules\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=2
+
+# === 2. ANTIBAN HTTPS 200 SINKHOLE ===
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=2
 
 [Rule]
+# === 3. TENCENT TRACE & TPNS (GIU NGUYEN ACE/GSDK/VMP/DATAMASTER/CLOUDCTRL/QOS DE KHONG KICK MANG) ===
 DOMAIN-SUFFIX,mtrace.qq.com,REJECT
 DOMAIN-SUFFIX,pingma.qq.com,REJECT
 DOMAIN-SUFFIX,mdt.qq.com,REJECT
@@ -26,6 +29,8 @@ DOMAIN,monitor.uu.qq.com,REJECT
 DOMAIN,masdk.3g.qq.com,REJECT
 DOMAIN,wup.imtt.qq.com,REJECT
 DOMAIN,snowflake.qq.com,REJECT
+
+# === 4. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,adjust.io,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
