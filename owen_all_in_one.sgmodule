@@ -1,0 +1,40 @@
+#!name=OWEN All-in-One (VIP 2100 + Antiban v14)
+#!desc=1 Script + 1 Module duy nhat: VIP License 2100-01-01 + Embedded Manifest/21 Modules + Lua VM Filter + RAM/Disk Cleaner + HTTPS 200 Sinkhole + 26-Rule Trace/Tracking REJECT
+
+[MITM]
+hostname = %APPEND% owen-license-gateway.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev, ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev
+
+[Script]
+owen-license-req = type=http-request,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+owen-license-resp = type=http-response,pattern=^https:\/\/owen-license-gateway\.owenindahouse-dev\.workers\.dev\/v1\/license\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+owen-modules-req = type=http-request,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/v1\/source-modules\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_all_in_one.js?v=1
+
+[Rule]
+DOMAIN-SUFFIX,mtrace.qq.com,REJECT
+DOMAIN-SUFFIX,pingma.qq.com,REJECT
+DOMAIN-SUFFIX,mdt.qq.com,REJECT
+DOMAIN-SUFFIX,h.trace.qq.com,REJECT
+DOMAIN-SUFFIX,btrace.qq.com,REJECT
+DOMAIN-SUFFIX,aegis.qq.com,REJECT
+DOMAIN-SUFFIX,dp3.qq.com,REJECT
+DOMAIN-SUFFIX,urlsec.qq.com,REJECT
+DOMAIN-SUFFIX,tpns.tencent.com,REJECT
+DOMAIN-SUFFIX,tpns.qq.com,REJECT
+DOMAIN,monitor.uu.qq.com,REJECT
+DOMAIN,masdk.3g.qq.com,REJECT
+DOMAIN,wup.imtt.qq.com,REJECT
+DOMAIN,snowflake.qq.com,REJECT
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,adjust.io,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+DOMAIN-SUFFIX,appsflyersdk.com,REJECT
+DOMAIN-SUFFIX,crashlytics.com,REJECT
+DOMAIN-SUFFIX,sentry.io,REJECT
+DOMAIN-SUFFIX,doubleverify.com,REJECT
+DOMAIN,firebaselogging-pa.googleapis.com,REJECT
+DOMAIN,app-analytics-services-att.com,REJECT
+DOMAIN,app-analytics-services.com,REJECT
+DOMAIN,app-measurement.com,REJECT
+DOMAIN-KEYWORD,autofeedback.owenindahouse,REJECT
