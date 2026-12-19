@@ -1,14 +1,31 @@
-#!name=OWEN PUBGM Antiban Minimal Safe v13
-#!desc=Zero Lua Hook / Zero Game-Domain MITM: Chi chan OWEN autofeedback + tracking quang cao ben thu 3 (Adjust/AppsFlyer/Crashlytics) de loai tru 100% loi mang/thiet bi
+#!name=OWEN PUBGM Antiban Strong Safe v14
+#!desc=Strong Zero-Kick: Lua VM http_manager/WebView/Path Filter + OWEN RAM/Disk Cleaner + HTTPS 200 Sinkhole (CrashSight/PerfSight/TUX/Bugly/Beacon/Autofeedback) + 26-Rule Trace/Tracking REJECT
 
 [MITM]
-hostname = %APPEND% autofeedback.owenindahouse-dev.workers.dev
+hostname = %APPEND% ios.crashsight.wetest.net, ios.perfsight.wetest.net, *.wetest.net, sg.tux.qq.com, *.bugly.qq.com, *.beacon.qq.com, tpstelemetry.tencent.com, autofeedback.owenindahouse-dev.workers.dev, owen-source-modules-free-external-test.owenindahouse-dev.workers.dev
 
 [Script]
-owen-antiban-feedback = type=http-request,pattern=^https:\/\/autofeedback\.owenindahouse-dev\.workers\.dev\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=13
+owen-antiban-lua = type=http-response,pattern=^https:\/\/owen-source-modules-free-external-test\.owenindahouse-dev\.workers\.dev\/$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=14
+owen-antiban-sinkhole = type=http-request,pattern=^https:\/\/([^/]+\.wetest\.net|sg\.tux\.qq\.com|[^/]+\.bugly\.qq\.com|[^/]+\.beacon\.qq\.com|tpstelemetry\.tencent\.com|autofeedback\.owenindahouse-dev\.workers\.dev)\/,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/owen_antiban.js?v=14
 
 [Rule]
-DOMAIN-KEYWORD,autofeedback.owenindahouse,REJECT
+# === 1. TENCENT TRACE & TPNS (GIU NGUYEN ACE/GSDK/VMP/DATAMASTER/CLOUDCTRL/QOS DE KHONG KICK MANG) ===
+DOMAIN-SUFFIX,mtrace.qq.com,REJECT
+DOMAIN-SUFFIX,pingma.qq.com,REJECT
+DOMAIN-SUFFIX,mdt.qq.com,REJECT
+DOMAIN-SUFFIX,h.trace.qq.com,REJECT
+DOMAIN-SUFFIX,btrace.qq.com,REJECT
+DOMAIN-SUFFIX,aegis.qq.com,REJECT
+DOMAIN-SUFFIX,dp3.qq.com,REJECT
+DOMAIN-SUFFIX,urlsec.qq.com,REJECT
+DOMAIN-SUFFIX,tpns.tencent.com,REJECT
+DOMAIN-SUFFIX,tpns.qq.com,REJECT
+DOMAIN,monitor.uu.qq.com,REJECT
+DOMAIN,masdk.3g.qq.com,REJECT
+DOMAIN,wup.imtt.qq.com,REJECT
+DOMAIN,snowflake.qq.com,REJECT
+
+# === 2. TRACKING, FINGERPRINT & CRASH ANALYTICS ===
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,adjust.io,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
@@ -20,3 +37,4 @@ DOMAIN,firebaselogging-pa.googleapis.com,REJECT
 DOMAIN,app-analytics-services-att.com,REJECT
 DOMAIN,app-analytics-services.com,REJECT
 DOMAIN,app-measurement.com,REJECT
+DOMAIN-KEYWORD,autofeedback.owenindahouse,REJECT
