@@ -1,0 +1,20 @@
+name: Build GlowMax Dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile libglowmaxhook.dylib
+        run: |
+          clang -arch arm64 -shared -fobjc-arc -framework Foundation \
+            "GlowMax VN/dylib_patch/libglowmaxhook.m" \
+            -o libglowmaxhook.dylib
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libglowmaxhook
+          path: libglowmaxhook.dylib
