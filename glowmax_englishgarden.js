@@ -162,13 +162,25 @@
     // 3b. GlowMax - Mock 200 OK on /api/v1/analyze/full when server returns 402 NOT_PREMIUM
     if (url.indexOf("api.glowmax.instory.codes/api/v1/analyze/full") !== -1) {
       if (respStatus >= 400) {
-        var mockScan = {
+        var scoreObj = {
           id: "0d31187b-69eb-4661-8555-ade1731d5c81",
           overall_score: 88,
           psl_score: 6.5,
           psl_tier: "HTN",
           created_at: "2026-12-22T00:00:00Z",
           is_pinned: false
+        };
+        var mockScan = {
+          id: scoreObj.id,
+          overall_score: scoreObj.overall_score,
+          psl_score: scoreObj.psl_score,
+          psl_tier: scoreObj.psl_tier,
+          created_at: scoreObj.created_at,
+          is_pinned: scoreObj.is_pinned,
+          data: scoreObj,
+          result: scoreObj,
+          analysis: scoreObj,
+          scan: scoreObj
         };
         finishJson(mockScan, 200);
         return;
