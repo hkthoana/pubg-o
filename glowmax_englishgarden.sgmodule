@@ -1,0 +1,12 @@
+#!name=GlowMax & English Garden VIP
+#!desc=Unlock RevenueCat/UI GlowMax VN + Premium English Garden (FormStudy)
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.glowmax.instory.codes, exwxpcliznbykkbaaboj.supabase.co
+
+[Script]
+# Strip cache/ETag headers to prevent 304 responses
+GM_EG_StripCache = type=http-request,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),script-path=glowmax_englishgarden.js
+
+# Patch GlowMax RevenueCat + credits/tutorial + English Garden Supabase entitlements
+GM_EG_Response = type=http-response,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|api\.glowmax\.instory\.codes\/api\/v1\/(me\/credits|tutorial\/)|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),requires-body=1,max-size=524288,script-path=glowmax_englishgarden.js
