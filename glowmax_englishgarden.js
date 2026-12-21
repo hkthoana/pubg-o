@@ -159,6 +159,24 @@
       }
     }
 
+    // 3b. GlowMax - Mock 200 OK on /api/v1/analyze/full when server returns 402 NOT_PREMIUM
+    if (url.indexOf("api.glowmax.instory.codes/api/v1/analyze/full") !== -1) {
+      if (respStatus >= 400) {
+        var mockScan = {
+          id: "0d31187b-69eb-4661-8555-ade1731d5c81",
+          overall_score: 88,
+          psl_score: 6.5,
+          psl_tier: "HTN",
+          created_at: "2026-12-22T00:00:00Z",
+          is_pinned: false
+        };
+        finishJson(mockScan, 200);
+        return;
+      }
+      $done({});
+      return;
+    }
+
     // 4. English Garden (FormStudy) - Supabase user_entitlements
     if (url.indexOf("exwxpcliznbykkbaaboj.supabase.co/rest/v1/user_entitlements") !== -1) {
       if (respStatus >= 400) {
