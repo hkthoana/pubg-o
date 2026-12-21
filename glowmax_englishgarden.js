@@ -180,7 +180,18 @@
           data: scoreObj,
           result: scoreObj,
           analysis: scoreObj,
-          scan: scoreObj
+          scan: scoreObj,
+          psl: scoreObj,
+          psl_result: scoreObj,
+          score: scoreObj,
+          scores: scoreObj,
+          metrics: scoreObj,
+          summary: scoreObj,
+          report: scoreObj,
+          face: scoreObj,
+          full: scoreObj,
+          output: scoreObj,
+          payload: scoreObj
         };
         finishJson(mockScan, 200);
         return;
