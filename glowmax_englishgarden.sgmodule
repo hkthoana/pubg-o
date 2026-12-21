@@ -6,7 +6,7 @@ hostname = %APPEND% api.revenuecat.com, api.glowmax.instory.codes, exwxpcliznbyk
 
 [Script]
 # Strip cache/ETag/Brotli headers on all 3 targets to prevent 304 and compressed bodies
-GM_EG_StripCache = type=http-request,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|api\.glowmax\.instory\.codes\/api\/v1\/(me\/credits|tutorial\/)|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/glowmax_englishgarden.js?v=2
+GM_EG_StripCache = type=http-request,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|api\.glowmax\.instory\.codes\/api\/v1\/(me\/credits|tutorial\/)|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/glowmax_englishgarden.js?v=3
 
-# Patch GlowMax RevenueCat + credits/tutorial + English Garden Supabase entitlements
-GM_EG_Response = type=http-response,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|api\.glowmax\.instory\.codes\/api\/v1\/(me\/credits|tutorial\/)|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/glowmax_englishgarden.js?v=2
+# Patch GlowMax RevenueCat + credits/tutorial/analyze + English Garden Supabase entitlements
+GM_EG_Response = type=http-response,pattern=^https:\/\/(api\.revenuecat\.com\/v1\/subscribers\/|api\.glowmax\.instory\.codes\/api\/v1\/(me\/credits|tutorial\/|analyze\/full)|exwxpcliznbykkbaaboj\.supabase\.co\/rest\/v1\/user_entitlements),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/glowmax_englishgarden.js?v=3
