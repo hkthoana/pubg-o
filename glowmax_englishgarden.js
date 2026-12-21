@@ -1,35 +1,73 @@
 (function () {
   var EXPIRES_ISO = "2099-12-31T23:59:59Z";
   var PURCHASE_ISO = "2026-08-11T17:18:35Z";
+  var url = ($request && $request.url) ? $request.url : "";
 
-  // Request phase: strip ETag/cache headers so server returns 200 with body
+  function isRevenueCatSubscriberEndpoint(targetUrl) {
+    return targetUrl.indexOf("api.revenuecat.com/v1/subscribers/") !== -1 &&
+      targetUrl.indexOf("/offerings") === -1 &&
+      targetUrl.indexOf("/attributes") === -1;
+  }
+
+  function finishJson(obj, statusCode) {
+    var headers = {};
+    if ($response && $response.headers) {
+      for (var k in $response.headers) {
+        if (!Object.prototype.hasOwnProperty.call($response.headers, k)) continue;
+        var kl = k.toLowerCase();
+        if (kl === "content-length" ||
+            kl === "content-encoding" ||
+            kl === "transfer-encoding" ||
+            kl === "etag" ||
+            kl === "alt-svc") {
+          continue;
+        }
+        headers[k] = $response.headers[k];
+      }
+    }
+    headers["Content-Type"] = "application/json; charset=utf-8";
+    headers["Cache-Control"] = "no-store";
+    $done({
+      status: statusCode || 200,
+      headers: headers,
+      body: JSON.stringify(obj)
+    });
+  }
+
+  // Request phase: strip cache/ETag headers and force identity encoding (avoid br/gzip/304)
   if (typeof $response === "undefined") {
+    if (url.indexOf("api.revenuecat.com/v1/subscribers/") !== -1 && !isRevenueCatSubscriberEndpoint(url)) {
+      $done({});
+      return;
+    }
     var reqHeaders = ($request && $request.headers) ? $request.headers : {};
     var cleaned = {};
     for (var k in reqHeaders) {
       if (!Object.prototype.hasOwnProperty.call(reqHeaders, k)) continue;
       var kl = k.toLowerCase();
-      if (kl === "if-none-match" || kl === "if-modified-since" || kl === "x-revenuecat-etag") {
+      if (kl === "if-none-match" ||
+          kl === "if-modified-since" ||
+          kl === "x-revenuecat-etag" ||
+          kl === "accept-encoding") {
         continue;
       }
       cleaned[k] = reqHeaders[k];
     }
+    cleaned["Accept-Encoding"] = "identity";
     $done({ headers: cleaned });
     return;
   }
 
-  var url = ($request && $request.url) ? $request.url : "";
+  var respStatus = ($response && $response.status) ? $response.status : 200;
   var body = ($response && $response.body) ? $response.body : "";
-  if (!body) {
-    $done({});
-    return;
-  }
 
   try {
     // 1. GlowMax - RevenueCat subscriber entitlements
-    if (url.indexOf("api.revenuecat.com/v1/subscribers/") !== -1 &&
-        url.indexOf("/offerings") === -1 &&
-        url.indexOf("/attributes") === -1) {
+    if (isRevenueCatSubscriberEndpoint(url)) {
+      if (!body || respStatus >= 400) {
+        $done({});
+        return;
+      }
       var rc = JSON.parse(body);
       if (rc && rc.subscriber) {
         rc.subscriber.entitlements = rc.subscriber.entitlements || {};
@@ -85,33 +123,48 @@
           rc.dimensions.latest_expiration_at = 4102444799000;
           rc.dimensions.latest_product_identifier = "glowmax_yearly";
         }
-        $done({ body: JSON.stringify(rc) });
+        finishJson(rc, (respStatus >= 200 && respStatus < 300) ? respStatus : 200);
         return;
       }
     }
 
     // 2. GlowMax - Backend credits & is_premium
     if (url.indexOf("api.glowmax.instory.codes/api/v1/me/credits") !== -1) {
-      var cr = JSON.parse(body);
+      if (respStatus >= 400) {
+        $done({});
+        return;
+      }
+      var cr = {};
+      if (body) {
+        try { cr = JSON.parse(body); } catch (ignore) { cr = {}; }
+      }
       cr.credits = 9999;
       cr.glowup_credits = 9999;
       cr.is_premium = true;
-      $done({ body: JSON.stringify(cr) });
+      finishJson(cr, 200);
       return;
     }
 
     // 3. GlowMax - Tutorial status & videos
     if (url.indexOf("api.glowmax.instory.codes/api/v1/tutorial/") !== -1) {
+      if (!body || respStatus >= 400) {
+        $done({});
+        return;
+      }
       var tut = JSON.parse(body);
       if (tut && typeof tut === "object" && Object.prototype.hasOwnProperty.call(tut, "unlocked")) {
         tut.unlocked = true;
-        $done({ body: JSON.stringify(tut) });
+        finishJson(tut, 200);
         return;
       }
     }
 
     // 4. English Garden (FormStudy) - Supabase user_entitlements
     if (url.indexOf("exwxpcliznbykkbaaboj.supabase.co/rest/v1/user_entitlements") !== -1) {
+      if (respStatus >= 400) {
+        $done({});
+        return;
+      }
       var spoofed = [
         {
           product_id: "premium_lifetime",
@@ -120,7 +173,7 @@
           expires_at: EXPIRES_ISO
         }
       ];
-      $done({ body: JSON.stringify(spoofed) });
+      finishJson(spoofed, 200);
       return;
     }
   } catch (e) {}
