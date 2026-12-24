@@ -1,0 +1,9 @@
+#!name=Pingo AI Pro Bypass
+#!desc=Mo khoa Pingo AI Pro (Superwall static_config + entitlements, bo qua i.pingo.ai)
+
+[MITM]
+hostname = %APPEND% api.superwall.me, subscriptions-api.superwall.com
+
+[Script]
+Pingo_StripCache = type=http-request,pattern=^https:\/\/api\.superwall\.me\/api\/v1\/static_config,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/pingo_bypass.js?v=1
+Pingo_Bypass = type=http-response,pattern=^https:\/\/(api\.superwall\.me\/api\/v1\/static_config|subscriptions-api\.superwall\.com\/subscriptions-api\/public\/v1\/users\/.*\/entitlements),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hkthoana/pubg-o/main/pingo_bypass.js?v=1
