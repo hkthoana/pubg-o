@@ -3,7 +3,16 @@
   var START_TS = 1731226709;
 
   if (typeof $response === "undefined") {
-    $done({});
+    var reqHeaders = ($request && $request.headers) ? $request.headers : {};
+    var cleaned = {};
+    for (var rk in reqHeaders) {
+      if (!Object.prototype.hasOwnProperty.call(reqHeaders, rk)) continue;
+      var rkl = rk.toLowerCase();
+      if (rkl === "if-none-match" || rkl === "if-modified-since" || rkl === "accept-encoding") continue;
+      cleaned[rk] = reqHeaders[rk];
+    }
+    cleaned["Accept-Encoding"] = "identity";
+    $done({ headers: cleaned });
     return;
   }
 
@@ -56,11 +65,9 @@
     headers["Content-Type"] = "application/json";
     headers["Cache-Control"] = "no-store";
     $done({
-      response: {
-        status: status || 200,
-        headers: headers,
-        body: JSON.stringify(obj)
-      }
+      status: status || 200,
+      headers: headers,
+      body: JSON.stringify(obj)
     });
   }
 
