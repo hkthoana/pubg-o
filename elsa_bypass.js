@@ -2,6 +2,11 @@
   var EXPIRE_TS = 4102444800; // 2100-01-01T00:00:00Z
   var START_TS = 1731226709;
 
+  if (typeof $response === "undefined") {
+    $done({});
+    return;
+  }
+
   var url = ($request && $request.url) ? $request.url : "";
   var path = url.replace(/^https?:\/\/[^\/]+/, "").split("?")[0].replace(/\/+/g, "/");
   var rawBody = ($response && $response.body) ? $response.body : "{}";
@@ -11,6 +16,29 @@
     data = JSON.parse(rawBody);
   } catch (e) {
     data = {};
+  }
+
+  function unlockTree(obj) {
+    if (!obj || typeof obj !== "object") return 0;
+    var cnt = 0;
+    if (Array.isArray(obj)) {
+      for (var i = 0; i < obj.length; i++) cnt += unlockTree(obj[i]);
+      return cnt;
+    }
+    if (obj.is_unlocked === false) {
+      obj.is_unlocked = true;
+      cnt++;
+    }
+    if (obj.is_locked === true) {
+      obj.is_locked = false;
+      cnt++;
+    }
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k) && typeof obj[k] === "object") {
+        cnt += unlockTree(obj[k]);
+      }
+    }
+    return cnt;
   }
 
   function finishJson(obj, status) {
@@ -28,9 +56,11 @@
     headers["Content-Type"] = "application/json";
     headers["Cache-Control"] = "no-store";
     $done({
-      status: status || 200,
-      headers: headers,
-      body: JSON.stringify(obj)
+      response: {
+        status: status || 200,
+        headers: headers,
+        body: JSON.stringify(obj)
+      }
     });
   }
 
@@ -72,6 +102,12 @@
       feats[i].credit_total = null;
     }
     data.entitlements.features = feats;
+    var assets = data.entitlements.assets || [];
+    for (var j = 0; j < assets.length; j++) {
+      assets[j].expire_at = EXPIRE_TS;
+      assets[j].credit_total = 999999;
+    }
+    data.entitlements.assets = assets;
     finishJson(data, 200);
     return;
   }
@@ -87,45 +123,42 @@
     data.credit_total = 999999;
     data.limit_key = null;
     data.reason = null;
+    data.limits = [];
     finishJson(data, 200);
     return;
   }
 
   // 3. /entitlement/api/v1/user/operator/play_lesson
   if (path === "/entitlement/api/v1/user/operator/play_lesson") {
-    var status = ($response && $response.status) ? $response.status : 200;
-    if (status !== 200) {
-      var avail = data.available_entitlements || [];
-      var uid = (avail.length > 0 && avail[0].user_id) ? avail[0].user_id : "";
-      var patched = {
-        allowed: true,
-        user_id: uid,
-        code: "elsa_speak.feature.lesson",
-        expire_at: EXPIRE_TS,
-        credit_used: 0,
-        credit_remaining: 999999,
-        credit_total: 999999,
-        limit_key: null,
-        reason: null,
-        owner_type: "individual",
-        available_entitlements: [
-          {
-            user_id: uid,
-            code: "elsa_speak.feature.lesson",
-            expire_at: EXPIRE_TS,
-            credit_used: 0,
-            credit_remaining: 999999,
-            credit_total: 999999,
-            limit_key: null,
-            reason: null,
-            owner_type: "individual"
-          }
-        ]
-      };
-      finishJson(patched, 200);
-      return;
-    }
-    $done({});
+    var avail = data.available_entitlements || [];
+    var uid = data.user_id || ((avail.length > 0 && avail[0].user_id) ? avail[0].user_id : "");
+    var patched = {
+      allowed: true,
+      user_id: uid,
+      code: "elsa_speak.feature.lesson",
+      expire_at: EXPIRE_TS,
+      credit_used: 0,
+      credit_remaining: 999999,
+      credit_total: 999999,
+      limit_key: null,
+      reason: null,
+      limits: [],
+      owner_type: "individual",
+      available_entitlements: [
+        {
+          user_id: uid,
+          code: "elsa_speak.feature.lesson",
+          expire_at: EXPIRE_TS,
+          credit_used: 0,
+          credit_remaining: 999999,
+          credit_total: 999999,
+          limit_key: null,
+          reason: null,
+          owner_type: "individual"
+        }
+      ]
+    };
+    finishJson(patched, 200);
     return;
   }
 
@@ -161,6 +194,16 @@
     data.current_platform = "ios";
     data.is_lifetime_membership = true;
     finishJson(data, 200);
+    return;
+  }
+
+  // 6. /speak-app/v1/skills/* & /speak-app/v2/avatars/*
+  if (path.indexOf("/speak-app/v1/skills/") === 0 || path.indexOf("/speak-app/v2/avatars") === 0) {
+    if (unlockTree(data) > 0) {
+      finishJson(data, 200);
+      return;
+    }
+    $done({});
     return;
   }
 
