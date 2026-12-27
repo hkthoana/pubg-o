@@ -1,0 +1,12 @@
+#!name=Falou VIP & Ultra Bypass (LAN)
+#!desc=Unlock Falou Premium/Ultra via sub.falou.app + falou-subscription-server + Atlas entitlements
+
+[MITM]
+hostname = %APPEND% sub.falou.app, falou.app, svc.falou.app, atlas-dev-api-l3afmgtzlq-rj.a.run.app
+
+[Script]
+# Strip cache/ETag/Brotli headers to prevent 304 and compressed bodies
+Falou_StripCache = type=http-request,pattern=^https:\/\/(sub\.falou\.app\/subscription\/|falou\.app\/runservices\/falou-subscription-server|svc\.falou\.app\/|atlas-dev-api-l3afmgtzlq-rj\.a\.run\.app\/),script-path=http://192.168.110.98:8090/falou_bypass.js
+
+# Patch subscription validation & entitlement responses
+Falou_Bypass = type=http-response,pattern=^https:\/\/(sub\.falou\.app\/subscription\/|falou\.app\/runservices\/falou-subscription-server|svc\.falou\.app\/|atlas-dev-api-l3afmgtzlq-rj\.a\.run\.app\/),requires-body=1,max-size=0,script-path=http://192.168.110.98:8090/falou_bypass.js
