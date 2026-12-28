@@ -1,0 +1,9 @@
+#!name=SuperChinese & SuperTest VIP
+#!desc=Unlock VIP, CHAO, Max, HSKK & Mock Exams for api.superchinese.com and api.hskonline.com
+#!system=ios
+
+[Script]
+SuperTest_VIP = type=http-response,pattern=^https:\/\/api\.(superchinese|hskonline)\.com\/.*,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/<USER>/<REPO>/main/supertest_vip.js
+
+[MITM]
+hostname = %APPEND% api.superchinese.com, api.hskonline.com
